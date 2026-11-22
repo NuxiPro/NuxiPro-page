@@ -1,23 +1,25 @@
+/* Palette du KanbanDemo — pointe vers les tokens globaux de styles.css
+   pour qu'une seule modification suffise à tout changer. */
 :root {
-  --bg-panel: #faf9f5;
-  --panel-border: #e6dfd8;
+  --bg-panel: var(--color-canvas);
+  --panel-border: var(--color-hairline);
   --card: #ffffff;
-  --card-border: #e6dfd8;
-  --text: #141413;
-  --text-dim: #57534e;
-  --accent: #0f766e;
+  --card-border: var(--color-hairline);
+  --text: var(--color-ink);
+  --text-dim: var(--color-muted-soft);
+  --accent: var(--color-teal);
   --accent-glow: rgba(15, 118, 110, 0.12);
   --window-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
-  --placeholder-bg: #f5f0e8;
-  --cursor-stroke: #141413;
-  --cursor-fill: #faf9f5;
+  --placeholder-bg: var(--color-surface-soft);
+  --cursor-stroke: var(--color-ink);
+  --cursor-fill: var(--color-canvas);
 }
 
 .kanban-window {
   width: min(920px, 92vw);
   border-radius: 12px;
-  background: #faf9f5;
-  border: 1px solid #e6dfd8;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
   box-shadow: var(--window-shadow);
   overflow: hidden;
   cursor: none;
@@ -29,7 +31,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  border-bottom: 1px solid #e6dfd8;
+  border-bottom: 1px solid var(--color-hairline);
 }
 
 .kanban-dot {
@@ -65,8 +67,8 @@
 }
 
 .kanban-column {
-  background: #f5f0e8;
-  border: 1px solid #e6dfd8;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-hairline);
   border-radius: 12px;
   padding: 14px;
   height: 380px;
@@ -112,7 +114,7 @@
   overflow-y: auto;
   padding-right: 4px;
   scrollbar-width: thin;
-  scrollbar-color: #e6dfd8 transparent;
+  scrollbar-color: var(--color-hairline) transparent;
 }
 
 .kanban-cards::-webkit-scrollbar {
@@ -124,7 +126,7 @@
 }
 
 .kanban-cards::-webkit-scrollbar-thumb {
-  background: #e6dfd8;
+  background: var(--color-hairline);
   border-radius: 10px;
   transition: background 0.2s ease;
 }
@@ -134,7 +136,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #57534e;
+  color: var(--color-muted-soft);
   font-size: 13px;
   font-weight: 500;
   opacity: 1;
@@ -162,7 +164,7 @@
 
 .kanban-task {
   background: #ffffff;
-  border: 1px solid #e6dfd8;
+  border: 1px solid var(--color-hairline);
   border-radius: 10px;
   padding: 12px 14px;
   font-size: 13px;
@@ -185,7 +187,7 @@
 
 .kanban-task .label {
   display: block;
-  color: #141413;
+  color: var(--color-ink);
   font-weight: 500;
 }
 
@@ -193,7 +195,7 @@
   display: block;
   margin-top: 6px;
   font-size: 11px;
-  color: #57534e;
+  color: var(--color-muted-soft);
 }
 
 .kanban-task.active-grab {
@@ -316,7 +318,7 @@
   text-align: center;
   padding: 0 24px 22px;
   font-size: 12px;
-  color: #57534e;
+  color: var(--color-muted-soft);
 }
 
 .kanban-footer-note b {

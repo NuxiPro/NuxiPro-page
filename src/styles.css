@@ -1,19 +1,46 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — source unique de vérité du design.
+   Modifier la page = modifier ce bloc, jamais les composants.
+   Palette claire « paper », alignée sur le logiciel NuxiPro.
+   ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-canvas: #faf9f5;
-  --color-surface-card: #efe9de;
-  --color-surface-dark: #181715;
+  /* ── Fonds ── */
+  --color-canvas: #faf9f5; /* page principale */
+  --color-canvas-alt: #fafafa; /* pages FAQ / Contact */
+  --color-surface-card: #efe9de; /* cartes, tooltips, surfaces posées */
+  --color-surface-soft: #f5f0e8; /* fonds d'icônes, hovers légers */
+  --color-surface-hover: #e8e0d2; /* hover d'une surface-card */
+  --color-surface-card-hover: #e8e2d8; /* hover des cartes de Contact */
+  --color-surface-footer: #f5f5f7; /* fond du footer */
+  --color-surface-dark: #181715; /* cadre du KanbanDemo */
   --color-surface-dark-elevated: #252320;
+
+  /* ── Filets (hairlines) — structure, jamais des boîtes ── */
   --color-hairline: #e6dfd8;
-  --color-ink: #141413;
-  --color-body: #3d3d3a;
-  --color-muted: #6c6a64;
-  --color-muted-soft: #57534e;
-  --color-teal: #0f766e;
+  --color-hairline-strong: #d6cec3; /* hover / focus de filet */
+
+  /* ── Texte ── */
+  --color-ink: #141413; /* titres, texte fort */
+  --color-body: #3d3d3a; /* corps de texte */
+  --color-body-strong: #44403c; /* corps au survol */
+  --color-muted: #6c6a64; /* texte secondaire */
+  --color-muted-soft: #57534e; /* texte secondaire foncé */
+  --color-muted-3: #9a9590;
+  --color-muted-4: #a8a29c;
+  --color-muted-5: #b0aaa3; /* placeholder d'input */
+
+  /* ── Accents ── */
+  --color-teal: #0f766e; /* identité NuxiPro (primary) */
   --color-teal-hover: #0f766e;
+  --color-amber: #d97706; /* badge « en dev » */
+
+  /* ── Typographie ── */
   --font-heading: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
+
+  /* ── Courbes ── */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -47,7 +74,7 @@ h6 {
   border-radius: 12px;
   box-shadow:
     0 32px 64px -16px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
+    0 0 0 1px var(--color-hairline-strong);
 }
 
 .kanban-inner {

@@ -66,7 +66,7 @@ function LegalCenterHub() {
           <Link
             key={key}
             to={to}
-            className="group text-left p-6 rounded-xl border border-hairline bg-surface-card hover:bg-[#e8e2d8] hover:border-[#d6cec3] transition-all duration-200"
+            className="group text-left p-6 rounded-xl border border-hairline bg-surface-card hover:bg-surface-card-hover hover:border-hairline-strong transition-all duration-200"
           >
             <div className="flex items-start gap-4">
               <div className="p-2.5 rounded-lg bg-hairline text-muted group-hover:text-teal group-hover:bg-teal/10 transition-all duration-200">

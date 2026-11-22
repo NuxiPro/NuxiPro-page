@@ -14,9 +14,55 @@ export const SOFTWARE_VERSION = "1.0.0";
 export const ORG_EMAIL = "contact@nuxipro.com";
 export const ORG_LOGO = `${SITE_URL}/logo.png`;
 
+// @id schema.org : une seule définition, réutilisée partout pour que les références se rejoignent
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const SOFTWARE_ID = `${SITE_URL}/#software`;
+export const DEMO_ID = `${SITE_URL}/#demo`;
+
 // Disambiguation — critical for Google/Bing brand understanding (GEO/AEO)
 export const SOFTWARE_DISAMBIGUATING_DESCRIPTION =
   "NuxiPro is a SaaS software application for personal Kanban task management with automatic archiving of completed tasks. Not affiliated with Nuxt, Nuxt Pro, Nexi, or any chemical or industrial product. NuxiPro runs in any modern web browser as a BusinessApplication.";
+
+/* ────────────────────────────────────────────────────────────
+ * JSON-LD (schema.org)
+ * ──────────────────────────────────────────────────────────── */
+
+export type JsonLdData = Record<string, unknown>;
+
+const JSON_LD_ESCAPES: Record<string, string> = {
+  "<": "\\u003c",
+  ">": "\\u003e",
+  "&": "\\u0026",
+  "\u2028": "\\u2028",
+  "\u2029": "\\u2029",
+};
+
+/**
+ * Sérialise un objet en JSON sûr à injecter dans un <script>.
+ * Échappe `<`, `>`, `&` (impossible de fermer la balise ou d'ouvrir un commentaire HTML)
+ * et les séparateurs de ligne U+2028/2029.
+ */
+export function serializeJsonLd(data: JsonLdData): string {
+  return JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (c) => JSON_LD_ESCAPES[c] ?? c);
+}
+
+export function buildBreadcrumbSchema(items: ReadonlyArray<{ name: string; url: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+/* ────────────────────────────────────────────────────────────
+ * Head
+ * ──────────────────────────────────────────────────────────── */
 
 export function createPageHead({
   title,
@@ -24,6 +70,7 @@ export function createPageHead({
   url,
   links = [],
   extraMeta = [],
+  jsonLd = [],
   canonical = true,
 }: {
   title: string;
@@ -31,6 +78,8 @@ export function createPageHead({
   url: string;
   links?: readonly object[];
   extraMeta?: readonly object[];
+  /** Données structurées statiques (ne dépendant pas de la langue) injectées dans le <head>. */
+  jsonLd?: readonly JsonLdData[];
   canonical?: boolean;
 }) {
   return {
@@ -56,5 +105,9 @@ export function createPageHead({
       ...extraMeta,
     ],
     links: [...(canonical ? [{ rel: "canonical", href: url }] : []), ...links],
+    scripts: jsonLd.map((data) => ({
+      type: "application/ld+json",
+      children: serializeJsonLd(data),
+    })),
   };
 }

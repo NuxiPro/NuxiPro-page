@@ -9,7 +9,7 @@ function BenefitIcon({ labelKey, children }: { labelKey: string; children: React
       height="28"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#0f766e"
+      stroke="var(--color-teal)"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -53,7 +53,7 @@ export function BenefitsTwo() {
     <BenefitIcon labelKey="svg.target">
       <path d="M 2 12 C 5 5, 19 5, 22 12 C 19 19, 5 19, 2 12 Z" />
       <circle cx="12" cy="12" r="4" />
-      <circle cx="12" cy="12" r="1.5" fill="#0f766e" />
+      <circle cx="12" cy="12" r="1.5" fill="var(--color-teal)" />
     </BenefitIcon>
   );
 }
@@ -116,7 +116,7 @@ export function LegalCenterTitle() {
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-[#0f766e]"
+      className="text-teal"
     >
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
     </svg>
@@ -244,13 +244,46 @@ export function IconGitHub({ className }: { className?: string }) {
   );
 }
 
-export function IconCodeberg() {
+export function IconCodeberg({ className }: { className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg"
+    className={className}
     aria-label="Codeberg" role="img"
     viewBox="0 0 512 512"><path
     d="m0 0H512V512H0"
     fill="#fff"/><linearGradient id="a" x2=".2" y2="1"><stop offset=".16" stop-color="#fff"/><stop offset=".54" stop-color="#b8e1ff"/><stop offset="1" stop-color="#9cd4ff"/></linearGradient><path fill="url(#a)" d="M332 440.2a192 192 0 0086.8-74.4L256 156"/><path fill="#2185d0" d="m418.6 365.8a192 192 0 10-325.3 0l160.1-207a3 3 0 015.2 0"/></svg>
+  );
+}
+
+export function IconDevTo({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      role="img"
+      aria-label="dev.to"
+    >
+      <rect
+        x="2.5"
+        y="4.5"
+        width="19"
+        height="15"
+        rx="3"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <text
+        x="12"
+        y="15.5"
+        textAnchor="middle"
+        fontSize="8.5"
+        fontWeight="700"
+        fill="currentColor"
+      >
+        dev
+      </text>
+    </svg>
   );
 }
 
@@ -399,7 +432,7 @@ export function CursorArrowIcon() {
       <path
         d="M1 1L1 14.5L4.6 11.2L6.9 16.3L9 15.3L6.8 10.3L11.2 10.1L1 1Z"
         fill="white"
-        stroke="#1a1a1a"
+        stroke="var(--color-ink)"
         strokeWidth="0.7"
         strokeLinejoin="round"
       />
@@ -413,7 +446,7 @@ export function CursorHandIcon() {
       <path
         d="M7 11V5a2 2 0 114 0v6M11 11V3a2 2 0 114 0v8M15 11V4.5a2 2 0 114 0V11M19 11v3.5a2 2 0 114 0V11M3 14c0 3.866 3.134 7 7 7h4c3.866 0 7-3.134 7-7v-3a2 2 0 10-4 0v1h-1a2 2 0 10-4 0v1h-1a2 2 0 10-4 0v1H7V11a2 2 0 10-4 0v3z"
         fill="white"
-        stroke="#1a1a1a"
+        stroke="var(--color-ink)"
         strokeWidth="0.8"
       />
     </svg>

@@ -139,24 +139,24 @@ export function Waitlist() {
 
   const renderSuccess = () => (
     <div
-      className="mx-auto flex max-w-[420px] flex-col items-center gap-3 rounded-2xl border border-[#e6dfd8] bg-white px-6 py-8 text-center shadow-[0_4px_16px_rgba(20,20,19,0.04)] animate-[fadeIn_0.35s_ease]"
+      className="mx-auto flex max-w-[420px] flex-col items-center gap-3 rounded-2xl border border-hairline bg-white px-6 py-8 text-center shadow-[0_4px_16px_rgba(20,20,19,0.04)] animate-[fadeIn_0.35s_ease]"
       role="status"
       aria-live="polite"
     >
       <span className="grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white text-xl shadow-[0_2px_8px_rgba(16,185,129,0.3)] ring-4 ring-emerald-500/10">
         ✓
       </span>
-      <h3 className="font-heading text-[1.05rem] font-medium text-[#141413]">
+      <h3 className="font-heading text-[1.05rem] font-medium text-ink">
         {t("waitlist.success.title")}
       </h3>
-      <p className="max-w-[32ch] text-sm leading-relaxed text-[#6c6a64]">
+      <p className="max-w-[32ch] text-sm leading-relaxed text-muted">
         {t("waitlist.success.detail")}{" "}
-        <span className="font-medium text-[#141413] break-all">{submittedEmail}</span>
+        <span className="font-medium text-ink break-all">{submittedEmail}</span>
       </p>
       <button
         type="button"
         onClick={handleReset}
-        className="mt-1 text-xs font-medium text-[#9a9590] underline underline-offset-4 hover:text-[#57534e] transition-colors"
+        className="mt-1 text-xs font-medium text-muted-3 underline underline-offset-4 hover:text-muted-soft transition-colors"
       >
         {t("waitlist.success.retry")}
       </button>
@@ -315,8 +315,8 @@ const css = `
     max-width: 640px;
     padding: 2.5rem 2rem;
     border-radius: 24px;
-    background: var(--sl-color-bg-nav, var(--color-surface-card, #efe9de));
-    border: 1px solid var(--sl-color-gray-5, var(--color-hairline, #e6dfd8));
+    background: var(--sl-color-bg-nav, var(--color-surface-card));
+    border: 1px solid var(--sl-color-gray-5, var(--color-hairline));
     text-align: center;
   }
   .newsletter-title {
@@ -324,7 +324,7 @@ const css = `
     font-family: var(--font-heading, Fraunces, serif);
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--sl-color-white, var(--color-ink, #141413));
+    color: var(--sl-color-white, var(--color-ink));
     line-height: 1.2;
   }
   .newsletter-desc {
@@ -332,7 +332,7 @@ const css = `
     max-width: 42ch;
     font-size: 0.95rem;
     line-height: 1.6;
-    color: var(--sl-color-gray-3, var(--color-muted, #6c6a64));
+    color: var(--sl-color-gray-3, var(--color-muted));
   }
   .newsletter-form { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
   .newsletter-row {
@@ -347,21 +347,21 @@ const css = `
     flex: 1;
     padding: 0.75rem 1rem;
     font-size: 0.9rem;
-    color: var(--sl-color-white, var(--color-ink, #141413));
+    color: var(--sl-color-white, var(--color-ink));
     background: var(--sl-color-bg, #fff);
-    border: 1px solid var(--sl-color-gray-5, var(--color-hairline, #e6dfd8));
+    border: 1px solid var(--sl-color-gray-5, var(--color-hairline));
     border-radius: 12px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .newsletter-input::placeholder { color: var(--sl-color-gray-4, #b0aaa3); }
-  .newsletter-input:focus { border-color: var(--sl-color-accent, var(--color-teal, #0f766e)); box-shadow: 0 0 0 1px var(--sl-color-accent, var(--color-teal, #0f766e)); }
+  .newsletter-input::placeholder { color: var(--sl-color-gray-4, var(--color-muted-5)); }
+  .newsletter-input:focus { border-color: var(--sl-color-accent, var(--color-teal)); box-shadow: 0 0 0 1px var(--sl-color-accent, var(--color-teal)); }
   .newsletter-btn {
     padding: 0.75rem 1.5rem;
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--sl-color-bg, #fff);
-    background: var(--sl-color-accent, var(--color-teal, #0f766e));
+    background: var(--sl-color-accent, var(--color-teal));
     border: none;
     border-radius: 12px;
     cursor: pointer;
@@ -374,7 +374,7 @@ const css = `
   .newsletter-disclaimer {
     margin: 0.4rem 0 0;
     font-size: 0.75rem;
-    color: var(--sl-color-gray-4, #a8a29c);
+    color: var(--sl-color-gray-4, var(--color-muted-4));
   }
   .newsletter-actions { display: flex; justify-content: center; margin-top: 1.1rem; }
   .newsletter-demo-btn {
@@ -384,14 +384,14 @@ const css = `
     padding: 0.7rem 1.25rem;
     font-size: 0.85rem;
     font-weight: 500;
-    color: var(--sl-color-gray-2, #57534e);
+    color: var(--sl-color-gray-2, var(--color-muted-soft));
     background: #fff;
-    border: 1px solid var(--sl-color-gray-5, #e6dfd8);
+    border: 1px solid var(--sl-color-gray-5, var(--color-hairline));
     border-radius: 12px;
     text-decoration: none;
     transition: all 0.15s;
   }
-  .newsletter-demo-btn:hover { background: #fff; border-color: #d6cec3; color: var(--sl-color-white, #141413); }
+  .newsletter-demo-btn:hover { background: #fff; border-color: var(--color-hairline-strong); color: var(--sl-color-white, var(--color-ink)); }
   .newsletter-demo-btn .arrow { transition: transform 0.15s; }
   .newsletter-demo-btn:hover .arrow { transform: translateX(4px); }
   .newsletter-success {
@@ -402,7 +402,7 @@ const css = `
     padding: 0.5rem 0;
   }
   .success-check { font-size: 1.25rem; color: rgb(34, 197, 94); }
-  .success-text { margin: 0; font-weight: 600; color: var(--sl-color-white, var(--color-ink, #141413)); }
+  .success-text { margin: 0; font-weight: 600; color: var(--sl-color-white, var(--color-ink)); }
   .newsletter-error {
     display: none;
     align-items: center;
@@ -414,17 +414,17 @@ const css = `
   .error-retry {
     padding: 0;
     font-size: 0.85rem;
-    color: var(--sl-color-accent, var(--color-teal, #0f766e));
+    color: var(--sl-color-accent, var(--color-teal));
     background: none;
     border: none;
     cursor: pointer;
     text-decoration: underline;
   }
   .newsletter-debug { margin-top: 1.5rem; text-align: left; border: 1px dashed rgba(0,0,0,0.1); border-radius: 12px; padding: 0.75rem; background: rgba(255,255,255,0.6); }
-  .newsletter-debug summary { cursor: pointer; font-size: 0.75rem; font-weight: 600; color: #57534e; }
+  .newsletter-debug summary { cursor: pointer; font-size: 0.75rem; font-weight: 600; color: var(--color-muted-soft); }
   .debug-body { margin-top: 0.6rem; font-family: ui-monospace, monospace; font-size: 11px; line-height: 1.5; word-break: break-all; }
   .debug-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
-  .debug-actions button { padding: 0.25rem 0.6rem; font-size: 11px; border-radius: 8px; border: 1px solid #e6dfd8; background: #fff; cursor: pointer; }
+  .debug-actions button { padding: 0.25rem 0.6rem; font-size: 11px; border-radius: 8px; border: 1px solid var(--color-hairline); background: #fff; cursor: pointer; }
   @media (max-width: 640px) {
     .newsletter { padding: 1.75rem 1.25rem; }
     .newsletter-row { flex-direction: column; max-width: 100%; }

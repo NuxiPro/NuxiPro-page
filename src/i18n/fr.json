@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "Et si votre outil évoluait avec vous, sans vous surcharger de fonctionnalités inutiles ?",
-    "subtitle": "Arrêtez de perdre du temps à chercher un outil pensé pour les solos, minimaliste par défaut, qui nettoie votre espace tout seul : NuxiPro fait l'essentiel et simplifie votre quotidien.",
+    "title": "Moins de tâches à archiver. Plus de temps au quotidien.",
+    "subtitle": "Tu termines ta tâche, elle s'archive toute seule. Ton espace reste propre et l'outil ne devient pas le projet.",
     "cta": "Essayer la démo sans compte →"
   },
   "scroll": {
@@ -10,30 +10,39 @@
   "pourquoi": {
     "label": "Pourquoi j'ai créé ce logiciel",
     "p1": "J'utilisais des solutions propriétaires que je ne pouvais pas auditer et qui ne résolvaient pas mon problème : mon espace de travail devenait un cimetière de tâches terminées.",
-    "p2": "J'ai testé les todo lists et les kanbans : ils ont un point commun, les tâches restent visibles même quand elles sont terminées. J'avais testé Todoist mais il ne déplaçait pas les tâches vers un espace d'archive dédié, du coup elles se rechargeaient en arrière-plan à chaque fois que j'arrivais sur la page, ce qui faisait perdre en performance.",
+    "p2": "J'ai testé les todo lists et les kanbans classiques : ils ont tous le même défaut, les tâches restent visibles même une fois terminées. Au lieu de les isoler dans une zone dédiée, ils les laissent dans le flux principal et les rechargent en arrière-plan à chaque ouverture de page, ce qui plombe la rapidité et encombre l'interface.",
     "p3": "J'ai donc décidé de créer cet outil minimaliste, volontairement limité à l'essentiel, souverain et respectueux de votre vie privée. Il est aussi open source : vous ne serez jamais prisonnier du logiciel, vos données sont à vous et vous pouvez migrer vers un VPS ou un serveur dédié pour l'héberger en toute tranquillité."
   },
+  "buildInPublic": {
+    "p1": "Je poste les avancées de NuxiPro en public. Si vous voulez recevoir l'actualité du logiciel, inscrivez votre email à la newsletter située en bas du CTA final.",
+    "platforms": {
+      "blog": "Blog du projet",
+      "devto": "dev.to",
+      "codeberg": "Codeberg",
+      "github": "GitHub (miroir)"
+    }
+  },
   "benefits": {
-    "title": "Ce que j'obtiens en utilisant ce logiciel",
+    "title": "Votre kanban se nettoie tout seul.",
     "1": {
-      "title": "Zéro friction",
-      "text": "L'archivage manuel de vos tâches disparaît complètement."
+      "title": "Vrai déplacement vers les archives",
+      "text": "Vos éléments finis ne sont pas juste masqués : ils sont physiquement déplacés vers une zone d'archive dédiée, consultable à tout moment sans aucune perte de données."
     },
     "2": {
-      "title": "Zéro bruit visuel",
-      "text": "Fini les tâches terminées qui polluent votre espace de travail, place à l'essentiel."
+      "title": "Zéro charge inutile au démarrage",
+      "text": "Les éléments archivés ne restent plus en arrière-plan et ne sont plus rechargés à chaque ouverture, gardant l'interface rapide même après des milliers d'actions passées."
     },
     "3": {
-      "title": "Suivi simple",
-      "text": "Visualisez votre progression et vos réussites au quotidien, sans effort."
+      "title": "Archivage instantané ou planifié",
+      "text": "Deux modes au choix : le basculement immédiat dès qu'une carte passe en « Terminé », ou un nettoyage différé selon votre délai (tous les X jours ou sur-mesure)."
     },
     "4": {
-      "title": "Pas de fonctionnalité inutile",
-      "text": "Concentrez-vous sur l'essentiel sans être submergé par des fonctionnalités inutiles que vous n'allez pas utiliser."
+      "title": "Espace de travail respirable",
+      "text": "Fini la colonne saturée qui encombre votre écran, seul ce qui compte aujourd'hui reste visible."
     },
     "5": {
-      "title": "Prise en main rapide",
-      "text": "Un outil déjà prêt à l'emploi, simple au quotidien et prêt à accueillir vos tâches."
+      "title": "Souveraineté et contrôle",
+      "text": "Vos données vous appartiennent. L'outil est souverain et respectueux de votre vie privée par défaut, avec la liberté totale de migrer vers une instance dédiée auto-hébergée."
     }
   },
   "svg": {
@@ -94,67 +103,6 @@
     "blog": "Blog",
     "openSource": "Open source",
     "codeTitle": "Code source ouvert sur Codeberg"
-  },
-  "comparison": {
-    "title": "Démo vs Cloud",
-    "columns": ["", "Démo", "Cloud"],
-    "rows": [
-      {
-        "key": "usage",
-        "label": "Cas d'usage",
-        "demo": "Tester et découvrir le concept",
-        "cloud": "Stocker et utiliser au quotidien sans perdre de donnée"
-      },
-      { "key": "account", "label": "Besoin de créer un compte ?", "demo": "Non", "cloud": "Oui" },
-      {
-        "key": "archive",
-        "label": "Type d'archive native",
-        "demo": "Archive instantanée",
-        "cloud": "2 types d'archivage : instantané et basé sur la date (temporel)"
-      },
-      {
-        "key": "duration",
-        "label": "Durée de disponibilité (estimer)",
-        "demo": "Limitée dans le temps : sera arrêtée et remplacée par une démo basée sur Cloud",
-        "cloud": "Indéfini, usage quotidien par le créateur"
-      },
-      {
-        "key": "storage",
-        "label": "Où sont stockées les données ?",
-        "demo": "Dans votre navigateur",
-        "cloud": "Dans un cloud souverain en Europe"
-      },
-      {
-        "key": "simplicity",
-        "label": "Simplicité ?",
-        "demo": "Très simple et fonctionne dès maintenant",
-        "cloud": "Simple, nécessite une petite configuration guidée"
-      },
-      {
-        "key": "sovereignty",
-        "label": "Souveraineté de donnée",
-        "demo": "Élevée – les données restent dans le navigateur, seules analytics anonymes",
-        "cloud": "Élevée – données vous restent, hébergées en Europe, possibilité d'auto‑hébergement"
-      },
-      {
-        "key": "selfhost",
-        "label": "Auto hébergeable ?",
-        "demo": "Non car sera remplacer par une demo de la version cloud prochainement",
-        "cloud": "Oui, une fois stable, vous pouvez le déployer sans perte de temps"
-      },
-      {
-        "key": "opensource",
-        "label": "Open source ?",
-        "demo": "Non (propriétaire, sera remplacée par une démo Cloud open source)",
-        "cloud": "Oui (AGPLv3)"
-      },
-      {
-        "key": "purpose",
-        "label": "Le seul but",
-        "demo": "Tester sans données critiques",
-        "cloud": "Outil simple quotidien, stockage sécurisé"
-      }
-    ]
   },
   "footer": {
     "tagline": "Gérez vos projets sans vous soucier de l'outil au quotidien.",

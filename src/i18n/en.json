@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "What if your tool evolved with you, without overloading you with useless features?",
-    "subtitle": "Stop wasting time looking for a tool built for solo users, minimalist by default, that cleans your workspace on its own: NuxiPro does the essentials and simplifies your daily life.",
+    "title": "Fewer tasks to archive. More time every day.",
+    "subtitle": "You finish your task, it archives itself. Your space stays clean, and the tool doesn't become the project.",
     "cta": "Try demo without account →"
   },
   "scroll": {
@@ -9,31 +9,40 @@
   },
   "pourquoi": {
     "label": "Why I built this software",
-    "p1": "I was using proprietary solutions I couldn't audit, and they didn't solve my problem: my workspace was becoming a graveyard of completed tasks.",
-    "p2": "I tried todo lists and kanbans: they share one thing in common, tasks stay visible even when they're done. I tried Todoist but it didn't move tasks to a dedicated archive space, so they reloaded in the background every time I opened the page, which hurt performance.",
-    "p3": "So I decided to build this minimalist tool, deliberately limited to the essentials, sovereign and respectful of your privacy. It's also open source: you'll never be locked into the software, your data is yours and you can migrate to a VPS or dedicated server to self-host with peace of mind."
+    "p1": "I used to rely on proprietary tools I couldn't audit that never solved my core problem: my workspace was turning into a graveyard of completed tasks.",
+    "p2": "I tried standard to-do lists and kanban boards, and they all share the same flaw: tasks stay visible even after they are done. Instead of isolating them in a dedicated area, they keep them in the main workflow and reload them in the background on every page load, hurting performance and cluttering the interface.",
+    "p3": "So I decided to build this minimalist tool, intentionally limited to the essentials, sovereign, and respectful of your privacy. It is also open source: you will never be locked into the software, you own your data, and you can migrate it to a VPS or dedicated server to self-host it with complete peace of mind."
+  },
+  "buildInPublic": {
+    "p1": "I build NuxiPro in public. If you want to get the software's latest news, sign up with your email to the newsletter at the bottom of the final CTA.",
+    "platforms": {
+      "blog": "Project blog",
+      "devto": "dev.to",
+      "codeberg": "Codeberg",
+      "github": "GitHub (mirror)"
+    }
   },
   "benefits": {
-    "title": "What I get from using this software",
+    "title": "Your kanban cleans itself.",
     "1": {
-      "title": "Zero friction",
-      "text": "Manual archiving of your tasks disappears completely."
+      "title": "Real relocation to archives",
+      "text": "Your completed items are not just hidden: they are physically moved to a dedicated archive area, accessible at any time with zero data loss."
     },
     "2": {
-      "title": "Zero visual clutter",
-      "text": "No more completed tasks polluting your workspace, make room for what matters."
+      "title": "Zero background load",
+      "text": "Archived items no longer linger in the background or reload on every page open, keeping the interface fast even after thousands of past actions."
     },
     "3": {
-      "title": "Simple tracking",
-      "text": "Visualize your progress and daily wins, effortlessly."
+      "title": "Instant or scheduled archiving",
+      "text": "Two modes available: immediate transfer as soon as a card moves to 'Done', or deferred cleanup based on your delay (every X days or custom)."
     },
     "4": {
-      "title": "No useless features",
-      "text": "Focus on what matters without being overwhelmed by features you'll never use."
+      "title": "Clutter-free workspace",
+      "text": "No more saturated columns crowding your screen; only what matters today remains visible."
     },
     "5": {
-      "title": "Quick start",
-      "text": "A tool ready to use, simple day-to-day and ready to handle your tasks."
+      "title": "Sovereignty and control",
+      "text": "Your data belongs to you. The tool is sovereign and privacy-first by default, with complete freedom to migrate to a self-hosted dedicated instance."
     }
   },
   "svg": {
@@ -94,67 +103,6 @@
     "blog": "Blog",
     "openSource": "Open source",
     "codeTitle": "Open source code on Codeberg"
-  },
-  "comparison": {
-    "title": "Demo vs Cloud",
-    "columns": ["", "Demo", "Cloud"],
-    "rows": [
-      {
-        "key": "usage",
-        "label": "Usage case",
-        "demo": "Test and discover the concept",
-        "cloud": "Store and use daily without losing data"
-      },
-      { "key": "account", "label": "Need to create an account?", "demo": "No", "cloud": "Yes" },
-      {
-        "key": "archive",
-        "label": "Native archive type",
-        "demo": "Instant archive",
-        "cloud": "Two archive types: instant and date‑based (temporal)"
-      },
-      {
-        "key": "duration",
-        "label": "Estimated availability duration",
-        "demo": "Time-limited: will be stopped and replaced by a Cloud-based demo",
-        "cloud": "Indefinite, used daily by the creator"
-      },
-      {
-        "key": "storage",
-        "label": "Where are the data stored?",
-        "demo": "In your browser",
-        "cloud": "In a sovereign European cloud"
-      },
-      {
-        "key": "simplicity",
-        "label": "Simplicity?",
-        "demo": "Very simple and works right away",
-        "cloud": "Simple, requires a small guided configuration"
-      },
-      {
-        "key": "sovereignty",
-        "label": "Data sovereignty",
-        "demo": "High – data stays in the browser, only anonymous analytics",
-        "cloud": "High – data remains yours, hosted in Europe, optional self‑hosting"
-      },
-      {
-        "key": "selfhost",
-        "label": "Self‑hostable?",
-        "demo": "No, because it will be replaced by a cloud version demo soon",
-        "cloud": "Yes, once stable you can deploy it without hassle"
-      },
-      {
-        "key": "opensource",
-        "label": "Open source?",
-        "demo": "No (proprietary, will be replaced by an open-source Cloud-based demo)",
-        "cloud": "Yes (AGPLv3)"
-      },
-      {
-        "key": "purpose",
-        "label": "Primary purpose",
-        "demo": "Test without critical data",
-        "cloud": "Simple daily tool, secure storage"
-      }
-    ]
   },
   "footer": {
     "tagline": "Manage your projects without worrying about the tool, every day.",
