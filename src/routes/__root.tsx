@@ -25,7 +25,7 @@ import appCss from "../styles.css?url";
 const CENTER_URL = "https://center.nuxipro.com";
 const FOUNDER = { "@type": "Person", name: "Sébastien Babas" } as const;
 
-// Global structured data — SEO/AEO/GEO (must stay 1:1 with index.html @graph)
+// Global site/product entities only; keep availability facts aligned with visible copy.
 const SITE_GRAPH = {
   "@context": "https://schema.org",
   "@graph": [
@@ -63,8 +63,6 @@ const SITE_GRAPH = {
         "https://github.com/NuxiPro",
         "https://codeberg.org/NuxiPro",
         "https://www.producthunt.com/products/nuxipro",
-        CENTER_URL,
-        DEMO_URL,
       ],
       relatedLink: [DEMO_URL, CENTER_URL],
     },
@@ -78,24 +76,11 @@ const SITE_GRAPH = {
       operatingSystem: "All (Web Browser)",
       softwareVersion: SOFTWARE_VERSION,
       description:
-        "NuxiPro is a minimalist personal Kanban task manager with automatic archiving. It cleans your board by archiving completed tasks so you never have to.",
+        "NuxiPro is a personal Kanban app that automatically archives completed tasks. The full version is coming soon; a free demo without an account is available for a limited time.",
       disambiguatingDescription: SOFTWARE_DISAMBIGUATING_DESCRIPTION,
       screenshot: SITE_IMAGE,
-      keywords:
-        "NuxiPro Kanban, NuxiPro task manager, automatic task archiving, how to clean done column kanban, too many done tasks, minimalist to-do list, personal kanban, single-user productivity",
       datePublished: "2026-01-01",
-      dateModified: "2026-08-31",
-      isSimilarTo: ["https://todoist.com", "https://trello.com", "https://ticktick.com"],
-      sameAs: [DEMO_URL, CENTER_URL],
       relatedLink: [DEMO_URL, CENTER_URL],
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-        url: DEMO_URL_CANONICAL,
-        availability: "https://schema.org/InStock",
-        description: "Free interactive demo — no account required",
-      },
       author: FOUNDER,
       publisher: { "@id": ORG_ID },
       audience: {
@@ -118,7 +103,7 @@ const SITE_GRAPH = {
       "@id": DEMO_ID,
       name: "NuxiPro — Interactive Demo",
       description:
-        "Free interactive demo of NuxiPro — try automatic Kanban archiving without creating an account. Data stays in your browser.",
+        "Free interactive demo of NuxiPro — try automatic Kanban archiving without an account. Available for a limited time; demo data stays in your browser.",
       url: DEMO_URL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "All (Web Browser)",
@@ -130,59 +115,14 @@ const SITE_GRAPH = {
         priceCurrency: "USD",
         url: DEMO_URL_CANONICAL,
         availability: "https://schema.org/InStock",
-        description: "Free interactive demo — no account required",
+        description: "Free, no-account demo available for a limited time.",
       },
       featureList: [
         "Instant archiving from Done column",
         "No account required",
         "Browser-only storage for testing",
+        "Available for a limited time",
       ],
-    },
-    {
-      "@type": "Blog",
-      "@id": `${CENTER_URL}/#blog`,
-      name: "NuxiPro Center — Blog & Documentation",
-      description:
-        "Founder's journal: building NuxiPro in public. Product updates, sovereignty & compliance, technical decisions, and the solo-founder journey from idea to launch.",
-      url: `${CENTER_URL}/`,
-      publisher: { "@id": ORG_ID },
-      author: {
-        "@type": "Person",
-        name: "Sébastien Babas",
-        url: "https://github.com/sbabas",
-      },
-      inLanguage: "en",
-      blogPost: [
-        {
-          "@type": "BlogPosting",
-          headline: "Sovereignty & Compliance",
-          description:
-            "GDPR compliance roadmap before NuxiPro Cloud: document data storage and sub-processors, centralize legal hub on landing page, implement consent traceability — building a sovereign, privacy-respecting minimalist alternative to Trello.",
-          url: `${CENTER_URL}/blog/sovereignty-and-compliance/`,
-          datePublished: "2026-08-28",
-          author: FOUNDER,
-        },
-        {
-          "@type": "BlogPosting",
-          headline: "Introducing NuxiPro",
-          description:
-            "What NuxiPro is, the problem it solves, how automatic archiving works, demo vs cloud comparison, and what NuxiPro Cloud will offer.",
-          url: `${CENTER_URL}/blog/introducing-nuxipro/`,
-          datePublished: "2026-08-19",
-          author: FOUNDER,
-        },
-      ],
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${CENTER_URL}/#docs`,
-      name: "NuxiPro Cloud — Documentation",
-      description:
-        "Technical documentation and guides for NuxiPro Cloud — the minimalist personal Kanban task manager with automatic archiving. Currently under development.",
-      url: `${CENTER_URL}/guides/first-page/`,
-      isPartOf: { "@id": WEBSITE_ID },
-      about: { "@id": SOFTWARE_ID },
-      inLanguage: "en",
     },
   ],
 };

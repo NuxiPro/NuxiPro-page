@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { CodeXml, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { IconCodeberg } from "./svg-icon";
 import { useTranslation } from "../i18n";
 
 const DOCS_URL = "https://center.nuxipro.com/guides/first-page/";
 const BLOG_URL = "https://center.nuxipro.com/blog/introducing-nuxipro/";
-const CODEBERG_URL = "https://codeberg.org/NuxiPro";
+const CODEBERG_URL = "https://codeberg.org/NuxiPro/NuxiPro-Page";
 const CLOUD_URL = "https://app.nuxipro.com";
 
 const pill =
@@ -72,10 +73,12 @@ export function Navbar() {
             rel="noopener noreferrer"
             title={t("nav.codeTitle")}
             aria-label={t("nav.codeTitle")}
-            className="hidden md:inline-flex items-center gap-1.5 text-[12px] font-semibold text-surface-soft bg-ink hover:bg-teal transition-colors duration-150 px-2.5 py-1.5 rounded-lg"
+            className="hidden h-9 items-center gap-2 rounded-lg bg-ink px-3 text-[12px] font-semibold text-white transition-colors duration-150 hover:bg-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal md:inline-flex"
           >
-            <CodeXml className="w-3.5 h-3.5" />
-            {t("nav.openSource")}
+            <span aria-hidden="true">
+              <IconCodeberg className="h-4 w-4 rounded-sm" />
+            </span>
+            <span>{t("nav.codeberg")}</span>
           </a>
 
           <a

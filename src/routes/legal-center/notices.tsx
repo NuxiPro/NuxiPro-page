@@ -16,13 +16,6 @@ export const Route = createFileRoute("/legal-center/notices")({
       title: TITLE,
       description: DESCRIPTION,
       url: URL,
-      extraMeta: [
-        {
-          name: "keywords",
-          content:
-            "NuxiPro legal notices, publisher, hosting, Cloudflare, Infomaniak, sub-processors, DPA",
-        },
-      ],
     }),
   component: NoticesPage,
 });

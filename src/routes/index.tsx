@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Archive, Clock, Gauge, LayoutDashboard, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import FadeIn from "../components/FadeIn";
 import { Footer } from "../components/Footer";
@@ -21,15 +22,12 @@ const CTA_BASE =
   "bg-teal text-white font-medium rounded-lg shadow-[0_2px_12px_rgba(15,118,110,0.2)] hover:shadow-[0_6px_24px_rgba(15,118,110,0.3)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-150 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 text-sm inline-block";
 
 const BENEFITS = [
-  { title: "benefits.1.title", text: "benefits.1.text" },
-  { title: "benefits.2.title", text: "benefits.2.text" },
-  { title: "benefits.3.title", text: "benefits.3.text" },
-  { title: "benefits.4.title", text: "benefits.4.text" },
-  { title: "benefits.5.title", text: "benefits.5.text" },
+  { title: "benefits.1.title", text: "benefits.1.text", Icon: Archive },
+  { title: "benefits.2.title", text: "benefits.2.text", Icon: Gauge },
+  { title: "benefits.3.title", text: "benefits.3.text", Icon: Clock },
+  { title: "benefits.4.title", text: "benefits.4.text", Icon: LayoutDashboard },
+  { title: "benefits.5.title", text: "benefits.5.text", Icon: ShieldCheck },
 ] as const;
-
-const KEYWORDS =
-  "NuxiPro, nuxipro, NuxiPro Kanban, task manager, automatic task archiving, kanban, minimalist productivity, personal kanban, done column cleanup";
 
 function useHasScrolled(
   rootRef: React.RefObject<HTMLElement | null>,
@@ -162,9 +160,6 @@ export const Route = createFileRoute("/")({
       title: SITE_TITLE,
       description: SITE_DESCRIPTION,
       url: `${SITE_URL}/`,
-      extraMeta: [
-        { name: "keywords", content: KEYWORDS },
-      ],
     }),
   component: LandingPage,
 });
@@ -255,6 +250,13 @@ function LandingPage() {
 
         {/* Aperçu produit + indicateur de scroll */}
         <div className="w-full max-w-5xl relative mx-auto mb-[-60px] sm:mb-[-80px] z-20">
+          <p className="mb-3 flex flex-wrap items-center justify-center gap-x-2 text-xs text-muted">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
+            <span className="font-medium text-ink">{t("hero.productionPreview")}</span>
+            <span aria-hidden="true">·</span>
+            <span>{t("hero.productionStatus")}</span>
+          </p>
+
           <div className="kanban-wrapper relative w-full rounded-xl overflow-hidden p-[1px] border border-[#e6dfd8] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
             <img
               src="/preview-prod.png"
@@ -272,40 +274,34 @@ function LandingPage() {
                 showIndicator ? "opacity-100" : "opacity-0"
               }`}
             />
-
-            {/* Indicateur de scroll : translation + opacité + flou dynamique */}
-            <div
-              aria-hidden={!showIndicator}
-              className={`absolute inset-x-0 bottom-6 flex flex-col items-center z-30 transition-all duration-700 ease-out motion-reduce:transition-none ${
-                showIndicator
-                  ? "opacity-100 translate-y-0 blur-0 scale-100"
-                  : "opacity-0 translate-y-6 blur-[4px] scale-95 pointer-events-none"
-              }`}
-            >
-              <button
-                type="button"
-                tabIndex={focusable}
-                onClick={handleIndicatorClick}
-                className="scroll-tooltip relative mb-3 px-4 py-2 bg-[#efe9de] border border-[#e6dfd8] rounded-lg text-sm text-[#57534e] transition-all duration-150 cursor-pointer hover:bg-[#e8e0d2] hover:border-[#d6cec3] shadow-sm"
-              >
-                <span>{t("scroll.tooltip")}</span>
-                <div className="absolute left-1/2 -translate-x-1/2 -bottom-1.5 w-3 h-3 bg-[#efe9de] border-r border-b border-[#e6dfd8] rotate-45" />
-              </button>
-
-              <button
-                type="button"
-                tabIndex={focusable}
-                onClick={handleIndicatorClick}
-                {...pressHandlers}
-                aria-label={t("scroll.tooltip")}
-                className={`scroll-indicator w-10 h-10 rounded-full bg-white border border-[#e6dfd8] flex items-center justify-center text-[#57534e] hover:text-[#44403c] hover:border-[#d6cec3] transition-colors cursor-pointer shadow-sm ${
-                  isIndicatorPressed ? "scroll-indicator-pressed" : ""
-                }`}
-              >
-                <ScrollChevron />
-              </button>
-            </div>
           </div>
+        </div>
+
+        {/* Indicateur unique, fixé à l’écran pour rester visible même si l’aperçu est long */}
+        <div
+          aria-hidden={!showIndicator}
+          className={`fixed inset-x-0 bottom-5 z-40 flex justify-center transition-all duration-500 ease-out motion-reduce:transition-none ${
+            showIndicator
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-3 pointer-events-none"
+          }`}
+        >
+          <button
+            type="button"
+            tabIndex={focusable}
+            onClick={handleIndicatorClick}
+            {...pressHandlers}
+            aria-label={t("scroll.tooltip")}
+            aria-controls="histoire"
+            className={`scroll-indicator inline-flex min-h-12 items-center gap-3 rounded-full border border-[#d6cec3] bg-[#faf9f5]/95 px-6 py-3 text-sm font-medium text-[#44403c] shadow-[0_4px_14px_rgba(20,20,19,0.12)] ring-1 ring-white/80 transition-colors hover:border-[#c7beb2] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal motion-reduce:transition-none ${
+              isIndicatorPressed ? "scroll-indicator-pressed" : ""
+            }`}
+          >
+            <span>{t("scroll.tooltip")}</span>
+            <span className="text-teal">
+              <ScrollChevron />
+            </span>
+          </button>
         </div>
       </main>
 
@@ -351,22 +347,47 @@ function LandingPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {BENEFITS.map(({ title, text }, i) => (
-                <div
-                  key={title}
-                  className={`bg-white border border-hairline rounded-xl p-6 flex flex-col ${
-                    i === BENEFITS.length - 1 ? "sm:col-span-2" : ""
-                  }`}
-                >
-                  <h3 className="font-medium text-ink text-[17px] tracking-[-0.01em] mb-2">
-                    {t(title)}
-                  </h3>
-                  <p className="text-body text-[17px] leading-[1.47] tracking-[-0.01em] flex-1">
-                    {t(text)}
-                  </p>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              {BENEFITS.map(({ title, text, Icon }, i) => {
+                const isLastBenefit = i === BENEFITS.length - 1;
+
+                return (
+                  <div
+                    key={title}
+                    className={`flex min-h-[190px] flex-col rounded-2xl border border-hairline bg-white p-6 sm:p-7 ${
+                      isLastBenefit
+                        ? "sm:col-span-2 sm:min-h-[150px] sm:flex-row sm:items-center sm:gap-7 sm:bg-[#f5f0e8]/45"
+                        : ""
+                    }`}
+                  >
+                    <div
+                      className={`mb-5 flex items-center justify-between ${
+                        isLastBenefit
+                          ? "sm:mb-0 sm:w-12 sm:flex-col sm:items-start sm:gap-2"
+                          : ""
+                      }`}
+                    >
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f5f0e8] text-teal">
+                        <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-[11px] tracking-[0.12em] text-muted-3"
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="mb-2 text-[17px] font-semibold leading-snug tracking-[-0.015em] text-ink">
+                        {t(title)}
+                      </h3>
+                      <p className="text-base leading-[1.55] tracking-[-0.005em] text-body">
+                        {t(text)}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </FadeIn>
@@ -375,7 +396,7 @@ function LandingPage() {
       {/* ─── CTA + Waitlist ─── */}
       <section
         id="cta-final"
-        className="w-full max-w-3xl mx-auto px-6 py-16 sm:py-24 relative z-10"
+        className="w-full max-w-5xl mx-auto px-6 py-16 sm:py-24 relative z-10"
       >
         <FadeIn>
           <Waitlist />

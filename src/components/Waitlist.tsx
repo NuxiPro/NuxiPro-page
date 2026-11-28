@@ -163,87 +163,92 @@ export function Waitlist() {
     </div>
   );
 
-  const showForm = !success && !errorText;
-
   return (
     <div className="newsletter newsletter--centered">
-      <h3 className="newsletter-title">{t("waitlist.title")}</h3>
-      <p className="newsletter-desc">{t("waitlist.desc")}</p>
+      <header className="newsletter-header">
+        <h3 className="newsletter-title">{t("waitlist.title")}</h3>
+        <p className="newsletter-desc">{t("waitlist.desc")}</p>
+      </header>
 
-      {success ? (
-        renderSuccess()
-      ) : (
-        <form
-          className="newsletter-form"
-          id="newsletter-form"
-          onSubmit={handleSubmit}
-          noValidate
-          style={{ display: showForm || errorText ? "" : "none" }}
-        >
-          {!errorText ? (
-            <>
-              <div className="newsletter-row">
-                <input
-                  type="email"
-                  name="email"
-                  placeholder={t("waitlist.placeholder")}
-                  required
-                  className="newsletter-input"
-                  aria-label={t("waitlist.placeholder")}
-                  disabled={loading}
-                />
-                <button
-                  type="submit"
-                  className="newsletter-btn"
-                  id="newsletter-btn"
-                  disabled={loading}
-                >
-                  {loading ? t("waitlist.buttonLoading") : t("waitlist.button")}
-                </button>
-              </div>
-              <p className="newsletter-disclaimer">{t("waitlist.microCopy")}</p>
-            </>
-          ) : null}
+      <a href="https://demo.nuxipro.com" className="newsletter-demo-btn">
+        {t("waitlist.demo")}
+        <span aria-hidden className="arrow">
+          →
+        </span>
+      </a>
 
-          <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-          </div>
-        </form>
-      )}
-
-      <div
-        className="newsletter-error"
-        id="newsletter-error"
-        style={{ display: errorText ? "flex" : "none" }}
-      >
-        <p className="error-text" id="error-text">
-          {errorText}
-        </p>
-        <button type="button" className="error-retry" id="error-retry" onClick={handleReset}>
-          {t("waitlist.errorRetry")}
-        </button>
+      <div className="newsletter-divider">
+        <span>{t("waitlist.or")}</span>
       </div>
 
-      {!success && !errorText && (
-        <div className="newsletter-actions">
-          <a href="https://demo.nuxipro.com" className="newsletter-demo-btn">
-            {t("waitlist.demo")}{" "}
-            <span aria-hidden className="arrow">
-              →
-            </span>
-          </a>
+      <section className="newsletter-signup" aria-labelledby="newsletter-signup-title">
+        <div className="newsletter-signup-copy">
+          <p className="newsletter-kicker">{t("waitlist.badge")}</p>
+          <h4 id="newsletter-signup-title" className="newsletter-option-title">
+            {t("waitlist.signupTitle")}
+          </h4>
+          <p className="newsletter-option-desc">{t("waitlist.signupDesc")}</p>
         </div>
-      )}
-      {errorText && !success && (
-        <div className="newsletter-actions">
-          <a href="https://demo.nuxipro.com" className="newsletter-demo-btn">
-            {t("waitlist.demo")}{" "}
-            <span aria-hidden className="arrow">
-              →
-            </span>
-          </a>
+
+        <div className="newsletter-signup-action">
+          {success ? (
+            renderSuccess()
+          ) : (
+            <form
+              className="newsletter-form"
+              id="newsletter-form"
+              aria-labelledby="newsletter-signup-title"
+              onSubmit={handleSubmit}
+              noValidate
+            >
+              {!errorText ? (
+                <>
+                  <div className="newsletter-row">
+                    <label htmlFor="newsletter-email" className="sr-only">
+                      {t("waitlist.emailLabel")}
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      id="newsletter-email"
+                      placeholder={t("waitlist.placeholder")}
+                      required
+                      className="newsletter-input"
+                      disabled={loading}
+                    />
+                    <button
+                      type="submit"
+                      className="newsletter-btn"
+                      id="newsletter-btn"
+                      disabled={loading}
+                    >
+                      {loading ? t("waitlist.buttonLoading") : t("waitlist.button")}
+                    </button>
+                  </div>
+                  <p className="newsletter-disclaimer">{t("waitlist.microCopy")}</p>
+                </>
+              ) : null}
+
+              <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
+            </form>
+          )}
+
+          <div
+            className="newsletter-error"
+            id="newsletter-error"
+            style={{ display: errorText ? "flex" : "none" }}
+          >
+            <p className="error-text" id="error-text">
+              {errorText}
+            </p>
+            <button type="button" className="error-retry" id="error-retry" onClick={handleReset}>
+              {t("waitlist.errorRetry")}
+            </button>
+          </div>
         </div>
-      )}
+      </section>
 
       {import.meta.env.DEV && (
         <details className="newsletter-debug">
@@ -312,86 +317,142 @@ const css = `
   .newsletter {
     position: relative;
     margin: 0 auto;
-    max-width: 640px;
-    padding: 2.5rem 2rem;
-    border-radius: 24px;
-    background: var(--sl-color-bg-nav, var(--color-surface-card));
-    border: 1px solid var(--sl-color-gray-5, var(--color-hairline));
+    width: 100%;
+    max-width: 760px;
+    padding: 2.25rem 2.5rem;
+    border-radius: 26px;
+    background: var(--color-surface-card, #efe9de);
+    border: 1px solid var(--color-hairline, #e6dfd8);
     text-align: center;
   }
+  .newsletter-header { max-width: 620px; margin: 0 auto 1.25rem; }
   .newsletter-title {
     margin: 0;
-    font-family: var(--font-heading, Fraunces, serif);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--sl-color-white, var(--color-ink));
+    font-family: var(--font-heading, Inter, sans-serif);
+    font-size: 1.7rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    color: var(--color-ink, #141413);
     line-height: 1.2;
   }
   .newsletter-desc {
-    margin: 0.5rem auto 1.5rem;
-    max-width: 42ch;
-    font-size: 0.95rem;
+    margin: 0.55rem auto 0;
+    max-width: 54ch;
+    font-size: 1rem;
     line-height: 1.6;
-    color: var(--sl-color-gray-3, var(--color-muted));
+    color: var(--color-body, #3d3d3a);
   }
-  .newsletter-form { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-  .newsletter-row {
+  .newsletter-divider {
     display: flex;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 1.6rem 0 1.35rem;
+    color: var(--color-muted, #6c6a64);
+    font-size: 0.8rem;
+  }
+  .newsletter-divider::before,
+  .newsletter-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--color-hairline, #e6dfd8);
+  }
+  .newsletter-signup {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+  }
+  .newsletter-kicker {
+    margin: 0 0 0.75rem;
+    color: var(--color-teal, #0f766e);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .newsletter-option-title {
+    margin: 0;
+    color: var(--color-ink, #141413);
+    font-size: 1.2rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .newsletter-option-desc {
+    margin: 0.5rem 0 0;
+    color: var(--color-body, #3d3d3a);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .newsletter-signup-action { min-width: 0; }
+  .newsletter-form { display: flex; width: 100%; flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .newsletter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.55rem;
     width: 100%;
-    max-width: 440px;
-    justify-content: center;
-    margin: 0 auto;
   }
   .newsletter-input {
-    flex: 1;
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
-    color: var(--sl-color-white, var(--color-ink));
-    background: var(--sl-color-bg, #fff);
-    border: 1px solid var(--sl-color-gray-5, var(--color-hairline));
-    border-radius: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.9rem;
+    color: var(--color-ink, #141413);
+    background: #fff;
+    border: 1px solid var(--color-hairline-strong, #d6cec3);
+    border-radius: 11px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .newsletter-input::placeholder { color: var(--sl-color-gray-4, var(--color-muted-5)); }
-  .newsletter-input:focus { border-color: var(--sl-color-accent, var(--color-teal)); box-shadow: 0 0 0 1px var(--sl-color-accent, var(--color-teal)); }
+  .newsletter-input::placeholder { color: var(--color-muted, #6c6a64); }
+  .newsletter-input:focus { border-color: var(--color-teal, #0f766e); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
   .newsletter-btn {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.9rem;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    color: var(--sl-color-bg, #fff);
-    background: var(--sl-color-accent, var(--color-teal));
-    border: none;
-    border-radius: 12px;
+    color: var(--color-teal, #0f766e);
+    background: #fff;
+    border: 1px solid rgba(15, 118, 110, 0.45);
+    border-radius: 11px;
     cursor: pointer;
     white-space: nowrap;
-    transition: opacity 0.15s, transform 0.15s;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
   }
-  .newsletter-btn:hover { opacity: 0.95; }
+  .newsletter-btn:hover { background: #f3faf8; border-color: var(--color-teal, #0f766e); }
   .newsletter-btn:active { transform: scale(0.98); }
   .newsletter-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .newsletter-disclaimer {
-    margin: 0.4rem 0 0;
-    font-size: 0.75rem;
-    color: var(--sl-color-gray-4, var(--color-muted-4));
+    margin: 0.15rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--color-muted, #6c6a64);
   }
-  .newsletter-actions { display: flex; justify-content: center; margin-top: 1.1rem; }
   .newsletter-demo-btn {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
+    min-width: 260px;
+    max-width: 100%;
+    min-height: 52px;
     align-items: center;
+    justify-content: center;
     gap: 0.35rem;
-    padding: 0.7rem 1.25rem;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--sl-color-gray-2, var(--color-muted-soft));
-    background: #fff;
-    border: 1px solid var(--sl-color-gray-5, var(--color-hairline));
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--color-teal, #0f766e);
+    border: 1px solid var(--color-teal, #0f766e);
     border-radius: 12px;
     text-decoration: none;
-    transition: all 0.15s;
+    box-shadow: 0 3px 12px rgba(15, 118, 110, 0.16);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+    margin: 0 auto;
   }
-  .newsletter-demo-btn:hover { background: #fff; border-color: var(--color-hairline-strong); color: var(--sl-color-white, var(--color-ink)); }
+  .newsletter-demo-btn:hover { background: #0b625b; box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22); transform: translateY(-1px); }
+  .newsletter-demo-btn:focus-visible { outline: 2px solid var(--color-teal, #0f766e); outline-offset: 3px; }
   .newsletter-demo-btn .arrow { transition: transform 0.15s; }
   .newsletter-demo-btn:hover .arrow { transform: translateX(4px); }
   .newsletter-success {
@@ -414,7 +475,7 @@ const css = `
   .error-retry {
     padding: 0;
     font-size: 0.85rem;
-    color: var(--sl-color-accent, var(--color-teal));
+    color: var(--color-teal, #0f766e);
     background: none;
     border: none;
     cursor: pointer;
@@ -425,11 +486,12 @@ const css = `
   .debug-body { margin-top: 0.6rem; font-family: ui-monospace, monospace; font-size: 11px; line-height: 1.5; word-break: break-all; }
   .debug-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
   .debug-actions button { padding: 0.25rem 0.6rem; font-size: 11px; border-radius: 8px; border: 1px solid var(--color-hairline); background: #fff; cursor: pointer; }
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
     .newsletter { padding: 1.75rem 1.25rem; }
-    .newsletter-row { flex-direction: column; max-width: 100%; }
+    .newsletter-signup { grid-template-columns: 1fr; gap: 1rem; }
+    .newsletter-row { grid-template-columns: 1fr; }
     .newsletter-btn { width: 100%; }
-    .newsletter-title { font-size: 1.35rem; }
+    .newsletter-title { font-size: 1.5rem; }
   }
   @keyframes fadeIn { from { opacity:0; transform: translateY(6px)} to { opacity:1; transform: translateY(0)} }
 `;

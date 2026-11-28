@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Navbar } from "../components/Navbar";
-import { IconCodeberg, MailIcon, XTwitterIcon } from "../components/svg-icon";
+import { MailIcon, XTwitterIcon } from "../components/svg-icon";
 import {
   buildBreadcrumbSchema,
   createPageHead,
@@ -12,38 +12,15 @@ import {
 } from "../config/seo";
 import { useTranslation } from "../i18n";
 
-/* ────────────────────────────────────────────────────────────
- * Constantes (hors composant : stables, jamais recréées)
- * ──────────────────────────────────────────────────────────── */
-
 const TITLE = "Contact NuxiPro — Support & Feedback";
 const DESCRIPTION =
-  "Contact the NuxiPro team for questions, feedback, or support. Reach us by email, Codeberg, or X — we reply quickly and are here to help you succeed.";
+  "Contact Sébastien Babas about NuxiPro, report a bug, or share feedback by email or X.";
 // Renommé : `URL` masquait le constructeur global `URL`.
 const PAGE_URL = `${SITE_URL}/contact/`;
 
 // Source unique de vérité : liens, schema.org et affichage ne peuvent plus diverger.
 const CONTACT_EMAIL = ORG_EMAIL;
-const CODEBERG_URL = "https://codeberg.org/NuxiPro";
 const X_URL = "https://x.com/Tybass450";
-
-const KEYWORDS = [
-  // Marque + intention
-  "NuxiPro contact",
-  "NuxiPro support",
-  "NuxiPro feedback",
-  "contact NuxiPro team",
-  // Support / communauté
-  "kanban support",
-  "bug report",
-  "feature request",
-  "Codeberg",
-  // Français
-  "contacter NuxiPro",
-  "support NuxiPro",
-  "retour utilisateur",
-  "signaler un bug",
-].join(", ");
 
 const contactPageSchema = {
   "@context": "https://schema.org",
@@ -62,26 +39,19 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 const ICON_BOX_BASE =
   "w-10 h-10 rounded-lg bg-teal/10 flex items-center justify-center text-teal flex-shrink-0";
 
-/* ────────────────────────────────────────────────────────────
- * Route
- * ──────────────────────────────────────────────────────────── */
-
+// Route
 export const Route = createFileRoute("/contact")({
   head: () =>
     createPageHead({
       title: TITLE,
       description: DESCRIPTION,
       url: PAGE_URL,
-      extraMeta: [{ name: "keywords", content: KEYWORDS }],
       jsonLd: [contactPageSchema, breadcrumbSchema],
     }),
   component: ContactPage,
 });
 
-/* ────────────────────────────────────────────────────────────
- * Composants
- * ──────────────────────────────────────────────────────────── */
-
+// Composants
 type ContactCardProps = {
   href: string;
   external?: boolean;
@@ -139,14 +109,6 @@ function ContactPage() {
             icon={<MailIcon />}
             label={t("contact.email")}
             value={t("contact.emailValue")}
-          />
-          <ContactCard
-            href={CODEBERG_URL}
-            external
-            icon={<IconCodeberg />}
-            iconBoxClassName="overflow-hidden border border-hairline p-1 [&_svg]:h-full [&_svg]:w-full"
-            label={t("contact.codeberg")}
-            value={t("contact.codebergValue")}
           />
           <ContactCard
             href={X_URL}

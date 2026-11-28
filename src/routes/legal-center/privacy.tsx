@@ -16,13 +16,6 @@ export const Route = createFileRoute("/legal-center/privacy")({
       title: TITLE,
       description: DESCRIPTION,
       url: URL,
-      extraMeta: [
-        {
-          name: "keywords",
-          content:
-            "NuxiPro privacy policy, data protection, GDPR, PostHog, Cloudflare Web Analytics, cookies, analytics, localStorage",
-        },
-      ],
     }),
   component: PrivacyPage,
 });

@@ -1,11 +1,13 @@
 {
   "hero": {
     "title": "Moins de tâches à archiver. Plus de temps au quotidien.",
-    "subtitle": "Tu termines ta tâche, elle s'archive toute seule. Ton espace reste propre et l'outil ne devient pas le projet.",
-    "cta": "Essayer la démo sans compte →"
+    "subtitle": "Ton Kanban personnel reste clair : les tâches terminées s'archivent toutes seules.",
+    "cta": "Essayer la démo sans compte →",
+    "productionPreview": "Aperçu de la version complète",
+    "productionStatus": "bientôt disponible"
   },
   "scroll": {
-    "tooltip": "Découvrir la suite"
+    "tooltip": "Défiler pour découvrir la suite"
   },
   "pourquoi": {
     "label": "Pourquoi j'ai créé ce logiciel",
@@ -23,7 +25,7 @@
     }
   },
   "benefits": {
-    "title": "Votre kanban se nettoie tout seul.",
+    "title": "Moins de bruit, plus de clarté.",
     "1": {
       "title": "Vrai déplacement vers les archives",
       "text": "Vos éléments finis ne sont pas juste masqués : ils sont physiquement déplacés vers une zone d'archive dédiée, consultable à tout moment sans aucune perte de données."
@@ -55,20 +57,23 @@
     "hand": "Main"
   },
   "cta": {
-    "title": "Découvrez NuxiPro Cloud ou testez l'outil aujourd'hui",
-    "subtitle": "Inscrivez-vous pour obtenir un accès prioritaire au lancement ou explorez la démo instantanément sans créer de compte.",
-    "button": "Essayer la démo sans compte →"
+    "title": "La version complète arrive bientôt.",
+    "subtitle": "Testez gratuitement la démo sans compte, disponible pour une durée limitée. Inscrivez-vous pour suivre les avancées et être prévenu à l’ouverture du pré-lancement.",
+    "button": "Essayer la démo gratuite →"
   },
   "waitlist": {
     "badge": "Accès anticipé",
-    "title": "Rejoignez l'aventure NuxiPro",
-    "desc": "Découvrez la démo instantanément ou inscrivez-vous pour suivre les coulisses et le lancement officiel.",
+    "title": "Testez le concept dès maintenant",
+    "desc": "Démo gratuite, sans compte. Tâches prêtes, visite guidée incluse.",
+    "signupTitle": "Suivre les avancées",
+    "signupDesc": "Je partage l’avancement de la version complète et vous préviens à l’ouverture du pré-lancement, avant le lancement public.",
     "placeholder": "votre@email.com",
-    "button": "Rejoindre",
+    "emailLabel": "Adresse e-mail",
+    "button": "M’inscrire",
     "buttonLoading": "Envoi…",
-    "microCopy": "Zéro spam. Uniquement les avancées majeures.",
+    "microCopy": "Pas de spam. Seulement les avancées majeures.",
     "or": "ou",
-    "demo": "Essayer la démo sans compte",
+    "demo": "Explorer la démo",
     "successText": "Vous êtes inscrit !",
     "errorRetry": "Réessayer",
     "errors": {
@@ -101,24 +106,29 @@
     "contact": "Contact",
     "docs": "Docs",
     "blog": "Blog",
-    "openSource": "Open source",
-    "codeTitle": "Code source ouvert sur Codeberg"
+    "codeberg": "Codeberg",
+    "codeTitle": "Dépôt NuxiPro-Page sur Codeberg"
   },
   "footer": {
     "tagline": "Gérez vos projets sans vous soucier de l'outil au quotidien.",
-    "copyright": "© 2026 NuxiPro. Conçu pour une clarté mentale absolue. Open source — BSD 2-Clause",
-    "author": "Conçu par S Babas",
-    "project": "Projet",
+    "copyright": "© 2026 NuxiPro. Landing page sous licence BSD 2-Clause ; les applications ont leurs propres licences.",
+    "project": "Produit",
     "resources": "Ressources",
-    "orgButton": "Voir l'organisation",
+    "navigation": "Navigation de pied de page",
+    "home": "Accueil NuxiPro",
+    "orgButton": "Code source sur Codeberg",
+    "author": "Développé en solo par Sébastien Babas",
     "core": "Cloud NuxiPro",
+    "demo": "Démo interactive",
+    "contact": "Contact",
+    "productHunt": "Product Hunt",
     "landing": "Landing page",
     "centerRepo": "Blog & docs",
     "openSource": "Open source sur GitHub",
     "legal": {
-      "title": "Légales"
+      "title": "Informations légales"
     },
-    "legalCenter": "Informations légales",
+    "legalCenter": "Centre juridique",
     "terms": "Conditions d'utilisation (démo)",
     "cookies": "Cookies",
     "blog": "Blog",
@@ -127,23 +137,23 @@
   "faq": {
     "title": "Questions fréquentes",
     "q1": "Qu'est-ce que NuxiPro ?",
-    "a1": "NuxiPro est un gestionnaire de tâches personnel minimaliste qui nettoie automatiquement votre Kanban en archivant les tâches terminées.",
+    "a1": "NuxiPro est un Kanban personnel qui archive automatiquement les tâches terminées pour garder votre espace clair.",
     "q2": "NuxiPro est-il conçu pour la collaboration en équipe ?",
     "a2": "Pas de fonctions d'équipe pour l'instant. NuxiPro reste solo avant tout : productivité personnelle sans surcharge d'équipe, notifications ni fouillis. L'équipe reste une évolution optionnelle possible — uniquement quand le solo sera totalement prêt, pas avant, et seulement si vous voulez évoluer.",
     "q3": "Comment fonctionne l'archivage automatique des tâches ?",
     "a3": "La démo archive les tâches instantanément quand elles passent en Done — les données restent dans votre navigateur. Dans la version cloud, vous choisissez simplement votre mode d'archivage au moment de l'inscription : archivage instantané ou archivage après X jours.",
     "q4": "Puis-je tester NuxiPro dès maintenant ?",
-    "a4": "Oui, vous pouvez essayer la démo interactive gratuitement sur demo.nuxipro.com sans créer de compte.",
+    "a4": "Oui. La démo interactive est gratuite et sans compte, mais disponible pour une durée limitée.",
     "q5": "Comment accéder à la version complète de NuxiPro ?",
-    "a5": "La version complète (app.nuxipro.com) est actuellement en développement et n'est pas encore accessible. Vous pouvez rejoindre la liste d'attente pour un accès anticipé au lancement.",
+    "a5": "La version complète (app.nuxipro.com) n’est pas encore accessible, mais arrive très bientôt. Abonnez-vous à ma newsletter pour suivre son développement et être prévenu à l’ouverture du pré-lancement officiel, avant le lancement public.",
     "q6": "Puis-je retrouver mes tâches une fois qu'elles sont archivées ?",
     "a6": "Oui, toutes les tâches archivées sont stockées en toute sécurité et restent accessibles à tout moment dans votre zone d'archives dédiée.",
     "q7": "La version cloud est-elle minimaliste ?",
     "a7": "Oui. J'utilise NuxiPro Cloud pour mes propres projets, donc je garde l'essentiel : solo par défaut, sans surcharge d'équipe, sans onboarding façon Jira avec des champs interminables. On apprend en l'utilisant. Les fonctions d'équipe viendront peut-être plus tard, strictement optionnelles — uniquement quand le solo sera totalement prêt, jamais imposées au départ.",
     "q8": "La démo actuelle va-t-elle disparaître ?",
-    "a8": "Non.\n\nLa démo actuelle sur demo.nuxipro.com n'est pas open source et est limitée dans le temps : elle sera arrêtée.\n\nElle sera remplacée par une démo open source très simplifiée basée sur Cloud, sans compte (stockage limité au navigateur et dans le temps), uniquement quand NuxiPro Cloud sera prêt — pas avant, pour ne pas perdre de temps sur une démo alors que Cloud n'est pas prêt.\n\nC'est prévu, sans date promise.\n\nN'utilisez pas la démo actuelle pour du vrai travail : les données restent dans votre navigateur et peuvent être perdues.",
+    "a8": "La démo actuelle est gratuite, mais temporaire et disponible pour une durée limitée. Elle sera remplacée plus tard par une démo open source simplifiée lorsque NuxiPro Cloud sera prêt. Les tâches restent dans votre navigateur : n’y stockez pas d’informations importantes. La date d’arrêt de la démo n’est pas encore annoncée.",
     "q9": "NuxiPro est-il open source et auto-hébergeable ?",
-    "a9": "Oui. NuxiPro Cloud est open source (AGPLv3) sur Codeberg et auto-hébergeable, mais pas prêt pour la production : toujours en développement.",
+    "a9": "Oui. NuxiPro Cloud sera open source (AGPLv3) sur Codeberg et auto-hébergeable. La version complète arrive très bientôt, mais n’est pas encore accessible.",
     "q10": "Où NuxiPro est-il hébergé et est-il conforme RGPD ?",
     "a10": "NuxiPro Cloud est hébergé en Finlande (UpCloud, Europe) et vos données restent en Europe.\n\nFeuille de route RGPD : hub légal, sous-traitants documentés, traçabilité du consentement.\n\nPoints noirs assumés (version Cloud uniquement, pas vos données) : frontend + DNS chez Cloudflare (société US) et monitoring via OpenObserve (société US même avec serveurs UE).\n\nPrévu : migrer DNS + frontend hors Cloudflare et auto-héberger OpenObserve dans ma propre infra pour une souveraineté totale quand les moyens le permettront — pour l'instant, je reste sur leurs services gérés."
   },
@@ -355,8 +365,6 @@
     "subtitle": "Une question, un retour, une suggestion ?",
     "email": "Email",
     "emailValue": "contact@nuxipro.com",
-    "codeberg": "Codeberg",
-    "codebergValue": "codeberg.org/nuxipro",
     "twitter": "X (Twitter)",
     "twitterValue": "Sébastien Babas",
     "back": "← Retour à l'accueil"

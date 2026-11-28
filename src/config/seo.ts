@@ -1,9 +1,9 @@
 export const SITE_URL = "https://nuxipro.com";
 export const SITE_NAME = "NuxiPro";
 // IMPORTANT: must stay 1:1 with <title> in index.html to avoid JS hydration overwriting SEO title (anti-overwriting)
-export const SITE_TITLE = "NuxiPro – Automated task archiving for your Kanban workspace";
+export const SITE_TITLE = "NuxiPro — Personal Kanban with Automatic Task Archiving";
 export const SITE_DESCRIPTION =
-  "Stop wasting time manually archiving your tasks. With NuxiPro, your workspace cleans itself automatically.";
+  "A personal Kanban that automatically archives completed tasks. Try the free, no-account demo for a limited time. The full version is coming very soon.";
 export const SITE_IMAGE = `${SITE_URL}/og-image.png`;
 export const TWITTER_CREATOR = "@Tybass450";
 
@@ -60,10 +60,7 @@ export function buildBreadcrumbSchema(items: ReadonlyArray<{ name: string; url: 
   };
 }
 
-/* ────────────────────────────────────────────────────────────
- * Head
- * ──────────────────────────────────────────────────────────── */
-
+// Head
 export function createPageHead({
   title,
   description,

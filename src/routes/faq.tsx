@@ -1,36 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useId, useMemo, useState } from "react";
-import { JsonLd } from "../components/JsonLd";
 import { Navbar } from "../components/Navbar";
 import { ChevronDownIcon } from "../components/svg-icon";
 import { buildBreadcrumbSchema, createPageHead, SITE_URL } from "../config/seo";
 import { useTranslation } from "../i18n";
 
-const FAQ_TITLE = "FAQ - NuxiPro";
+const FAQ_TITLE = "NuxiPro FAQ — Personal Kanban & Automatic Task Archiving";
 const FAQ_DESCRIPTION =
-  "Frequently asked questions about NuxiPro, the minimalist personal task manager with automatic archiving.";
+  "Answers about personal Kanban, automatic archiving of completed tasks, the free limited-time demo, and the full version coming soon.";
 const FAQ_URL = `${SITE_URL}/faq/`;
 
 // Nombre d'entrées dans les fichiers de traduction (faq.q1 … faq.qN).
 // Pour ajouter une question : ajouter les clés i18n puis incrémenter ce nombre.
 const FAQ_COUNT = 10;
-
-const KEYWORDS = [
-  // Marque + intention
-  "NuxiPro FAQ",
-  "NuxiPro questions",
-  // Produit
-  "kanban FAQ",
-  "task manager questions",
-  "automatic archiving",
-  "how automatic task archiving works",
-  "minimalist productivity",
-  // Français
-  "FAQ NuxiPro",
-  "questions fréquentes kanban",
-  "archivage automatique des tâches",
-  "gestionnaire de tâches minimaliste",
-].join(", ");
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home", url: `${SITE_URL}/` },
@@ -47,7 +29,6 @@ export const Route = createFileRoute("/faq")({
       title: FAQ_TITLE,
       description: FAQ_DESCRIPTION,
       url: FAQ_URL,
-      extraMeta: [{ name: "keywords", content: KEYWORDS }],
       jsonLd: [breadcrumbSchema],
     }),
   component: FAQPage,
@@ -103,9 +84,8 @@ function FaqItem({ id, question, answer, isOpen, onToggle }: FaqItemProps) {
 
       {/* grid-rows 0fr → 1fr : animation d'ouverture ET de fermeture sans mesurer la hauteur.
           `invisible` retire le contenu fermé du focus clavier et des lecteurs d'écran. */}
-      <div
+      <section
         id={panelId}
-        role="region"
         aria-labelledby={buttonId}
         className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none ${
           isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
@@ -116,7 +96,7 @@ function FaqItem({ id, question, answer, isOpen, onToggle }: FaqItemProps) {
             {answer}
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
@@ -138,23 +118,8 @@ function FAQPage() {
     [t],
   );
 
-  const faqSchema = useMemo(
-    () => ({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map(({ q, a }) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
-    }),
-    [faqs],
-  );
-
   return (
     <div className="min-h-screen bg-canvas-alt text-ink font-body">
-      {faqs.length > 0 && <JsonLd data={faqSchema} />}
-
       <Navbar />
 
       <main className="max-w-[640px] mx-auto px-6 pt-10 pb-16">

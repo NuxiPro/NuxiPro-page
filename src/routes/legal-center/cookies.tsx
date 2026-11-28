@@ -16,13 +16,6 @@ export const Route = createFileRoute("/legal-center/cookies")({
       title: TITLE,
       description: DESCRIPTION,
       url: URL,
-      extraMeta: [
-        {
-          name: "keywords",
-          content:
-            "NuxiPro cookie policy, cookies, PostHog, Cloudflare Web Analytics, cookieless, Do Not Track, localStorage, GDPR",
-        },
-      ],
     }),
   component: CookiesPage,
 });

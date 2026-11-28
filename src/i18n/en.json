@@ -1,11 +1,13 @@
 {
   "hero": {
     "title": "Fewer tasks to archive. More time every day.",
-    "subtitle": "You finish your task, it archives itself. Your space stays clean, and the tool doesn't become the project.",
-    "cta": "Try demo without account →"
+    "subtitle": "Your personal Kanban stays clear: completed tasks archive themselves automatically.",
+    "cta": "Try demo without account →",
+    "productionPreview": "Preview of the full version",
+    "productionStatus": "coming very soon"
   },
   "scroll": {
-    "tooltip": "Discover more"
+    "tooltip": "Scroll to discover more"
   },
   "pourquoi": {
     "label": "Why I built this software",
@@ -23,7 +25,7 @@
     }
   },
   "benefits": {
-    "title": "Your kanban cleans itself.",
+    "title": "Less noise, more clarity.",
     "1": {
       "title": "Real relocation to archives",
       "text": "Your completed items are not just hidden: they are physically moved to a dedicated archive area, accessible at any time with zero data loss."
@@ -55,20 +57,23 @@
     "hand": "Hand"
   },
   "cta": {
-    "title": "Discover NuxiPro Cloud or try the tool today",
-    "subtitle": "Sign up for priority access at launch or explore the live demo instantly without creating an account.",
-    "button": "Try demo without account →"
+    "title": "The full version is coming very soon.",
+    "subtitle": "Try the free demo without an account while it’s available. Sign up for development updates and a notification when official pre-launch access opens.",
+    "button": "Try the free demo →"
   },
   "waitlist": {
     "badge": "Early Access",
-    "title": "Join the NuxiPro adventure",
-    "desc": "Discover the live demo instantly or sign up to follow the journey and official launch.",
+    "title": "Try the concept now",
+    "desc": "Free demo, no account. Tasks ready, guided tour included.",
+    "signupTitle": "Follow development",
+    "signupDesc": "I share full-version updates and will notify you when pre-launch opens, before the public launch.",
     "placeholder": "your@email.com",
-    "button": "Join",
+    "emailLabel": "Email address",
+    "button": "Sign me up",
     "buttonLoading": "Sending…",
     "microCopy": "No spam. Only major updates.",
     "or": "or",
-    "demo": "Try demo without account",
+    "demo": "Explore the demo",
     "successText": "You're on the list!",
     "errorRetry": "Try again",
     "errors": {
@@ -101,24 +106,29 @@
     "contact": "Contact",
     "docs": "Docs",
     "blog": "Blog",
-    "openSource": "Open source",
-    "codeTitle": "Open source code on Codeberg"
+    "codeberg": "Codeberg",
+    "codeTitle": "NuxiPro-Page repository on Codeberg"
   },
   "footer": {
     "tagline": "Manage your projects without worrying about the tool, every day.",
-    "copyright": "© 2026 NuxiPro. Designed for absolute mental clarity. Open source — BSD 2-Clause",
-    "author": "Built by S Babas",
-    "project": "Project",
+    "copyright": "© 2026 NuxiPro. Landing page licensed under BSD 2-Clause; the applications have separate licenses.",
+    "project": "Product",
     "resources": "Resources",
-    "orgButton": "View the organization",
+    "navigation": "Footer navigation",
+    "home": "NuxiPro home",
+    "orgButton": "Source code on Codeberg",
+    "author": "Built solo by Sébastien Babas",
     "core": "NuxiPro Cloud",
+    "demo": "Interactive demo",
+    "contact": "Contact",
+    "productHunt": "Product Hunt",
     "landing": "Landing page",
     "centerRepo": "Blog & docs",
     "openSource": "Open source on GitHub",
     "legal": {
-      "title": "Legal"
+      "title": "Legal information"
     },
-    "legalCenter": "Legal information",
+    "legalCenter": "Legal Center",
     "terms": "Terms of use (demo)",
     "cookies": "Cookies",
     "blog": "Blog",
@@ -127,23 +137,23 @@
   "faq": {
     "title": "Frequently Asked Questions",
     "q1": "What is NuxiPro?",
-    "a1": "NuxiPro is a minimalist personal task manager that automatically cleans your Kanban board by archiving completed tasks.",
+    "a1": "NuxiPro is a personal Kanban that automatically archives completed tasks to keep your workspace clear.",
     "q2": "Is NuxiPro built for team collaboration?",
     "a2": "No team features for now. NuxiPro stays solo-first: personal productivity without team overhead, notifications, or clutter. Team remains a possible optional upgrade later — only once solo is fully ready, not before, and only if you want to evolve.",
     "q3": "How does automatic task archiving work?",
     "a3": "The demo archives tasks instantly when moved to Done — data stays in your browser only. In the cloud version, you simply choose your archiving mode at sign-up: instant archiving or archiving after X days.",
     "q4": "Can I test NuxiPro right now?",
-    "a4": "Yes, you can try the free interactive demo directly at demo.nuxipro.com without creating an account.",
+    "a4": "Yes. The interactive demo is free and requires no account, but it’s only available for a limited time.",
     "q5": "How can I access the full version of NuxiPro?",
-    "a5": "The full version (app.nuxipro.com) is currently in development and not accessible yet. You can join the waitlist to get early access at launch.",
+    "a5": "The full version (app.nuxipro.com) is not available yet, but it’s coming very soon. Subscribe to my newsletter for development updates and a notification when official pre-launch access opens, before the public launch.",
     "q6": "Can I still find my tasks once they are archived?",
     "a6": "Yes, all archived tasks are safely stored and remain accessible at any time in your dedicated archive area.",
     "q7": "Is the cloud version of NuxiPro minimalist?",
     "a7": "Yes. I use NuxiPro Cloud for my own projects, so I keep only the essentials: solo-first by default, no team overhead, no Jira-like onboarding with endless fields. You learn it once by using it. Team features may come later, strictly optional — only once solo is fully ready, never required upfront.",
     "q8": "Will the current demo disappear?",
-    "a8": "No.\n\nThe current demo at demo.nuxipro.com is not open source and is time-limited: it will be stopped.\n\nIt will be replaced by an open-source, very simplified Cloud-based demo without account (browser-limited, time-limited storage) only after NuxiPro Cloud is ready — not before, to avoid wasting time on a demo while Cloud is not ready.\n\nThis is planned, no date promised.\n\nDon't use the current demo for real work: data stays in your browser and can be lost.",
+    "a8": "The current demo is free, but temporary and available for a limited time. It will later be replaced by a simplified open-source demo when NuxiPro Cloud is ready. Tasks stay in your browser, so don’t store important information there. The demo’s end date has not been announced.",
     "q9": "Is NuxiPro open source and self-hostable?",
-    "a9": "Yes. NuxiPro Cloud is open source (AGPLv3) on Codeberg and self-hostable, but not production-ready: still in development.",
+    "a9": "Yes. NuxiPro Cloud will be open source (AGPLv3) on Codeberg and self-hostable. The full version is coming very soon, but it isn’t available yet.",
     "q10": "Where is NuxiPro hosted and is it GDPR-compliant?",
     "a10": "NuxiPro Cloud is hosted in Finland (UpCloud, Europe) and your data stays in Europe.\n\nGDPR roadmap: legal hub, documented sub-processors, consent traceability.\n\nHonest black spots (Cloud version only, not your data): frontend + DNS on Cloudflare (US company) and monitoring via OpenObserve (US company even with EU servers).\n\nPlanned: migrate DNS + frontend away from Cloudflare and self-host OpenObserve in my own infra for full sovereignty when means allow — for now, I stay on their managed services."
   },
@@ -355,8 +365,6 @@
     "subtitle": "Got a question, feedback, or suggestion?",
     "email": "Email",
     "emailValue": "contact@nuxipro.com",
-    "codeberg": "Codeberg",
-    "codebergValue": "codeberg.org/nuxipro",
     "twitter": "X (Twitter)",
     "twitterValue": "Sébastien Babas",
     "back": "← Back to home"

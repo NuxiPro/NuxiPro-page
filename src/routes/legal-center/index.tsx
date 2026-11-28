@@ -20,12 +20,6 @@ export const Route = createFileRoute("/legal-center/")({
       title: HUB_TITLE,
       description: HUB_DESCRIPTION,
       url: HUB_URL,
-      extraMeta: [
-        {
-          name: "keywords",
-          content: "NuxiPro legal center, privacy, terms, legal notices, GDPR, data protection",
-        },
-      ],
     }),
   component: LegalCenterHub,
 });

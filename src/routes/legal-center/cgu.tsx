@@ -17,13 +17,6 @@ export const Route = createFileRoute("/legal-center/cgu")({
       title: TITLE,
       description: DESCRIPTION,
       url: URL,
-      extraMeta: [
-        {
-          name: "keywords",
-          content:
-            "NuxiPro terms of use, legal terms, storage, liability, intellectual property, disclaimer",
-        },
-      ],
     }),
   component: CguPage,
 });
